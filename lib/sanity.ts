@@ -10,6 +10,9 @@ export const sanityClient = hasSanityConfig
       projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID!,
       dataset: process.env.NEXT_PUBLIC_SANITY_DATASET || "production",
       apiVersion: "2026-11-22",
-      useCdn: true
+      useCdn: false,
+      timeout: 5000,
+      maxRetries: 1,
+      token: process.env.SANITY_API_READ_TOKEN
     })
   : null;

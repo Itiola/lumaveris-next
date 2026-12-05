@@ -1,0 +1,9 @@
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NEXT_PUBLIC_NETLIFY_FORMS = "true"
+  NETLIFY_NEXT_PLUGIN_SKIP = "true"
+  NEXT_PUBLIC_SANITY_PROJECT_ID = "bs6hw1ts"
+  NEXT_PUBLIC_SANITY_DATASET = "production"

@@ -6,6 +6,8 @@ export type Insight = {
   image: string;
   readingTime: string;
   featured?: boolean;
+  author?: string;
+  publishedAt?: string;
   portableBody?: import('@portabletext/react').PortableTextBlock[];
   body: { heading?: string; text: string }[];
 };

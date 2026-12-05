@@ -3,3 +3,8 @@
 .env.local
 node_modules
 .next
+
+/out
+
+# Local Netlify folder
+.netlify

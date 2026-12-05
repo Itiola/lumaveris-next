@@ -8,16 +8,15 @@ This is the Next.js foundation for the Lumaveris public website, its Insights CM
 2. Start the website with: npm run dev
 3. Open http://localhost:3000.
 
-## Connect the free Sanity CMS
+## Publish Insights with Sanity
 
-1. Create a free Sanity account and project at https://sanity.io/manage.
-2. Create a public dataset named production.
-3. Copy .env.example to .env.local.
-4. Add the project ID displayed in Sanity to NEXT_PUBLIC_SANITY_PROJECT_ID.
-5. Restart npm run dev and open http://localhost:3000/studio.
-6. Create Authors, Topics, and Articles in that order. Set publishedAt before expecting an article to appear publicly.
+The Netlify build reads published articles from the existing Lumaveris Sanity production dataset. For local development, copy `.env.example` to `.env.local`. Run `npx sanity dev` to open the separate Content Studio. Sign in with an account that has access to the Lumaveris Sanity project, then create or edit articles in the Studio.
 
-Until Sanity is connected, the site serves the three current Insights from lib/content.ts. Once connected, the home page, Insights directory, and article pages read published articles from Sanity automatically. This fallback means the public site continues to work during setup.
+Set a publication date, URL slug, excerpt, cover image, and body before publishing. Add an author and topics to populate the byline and directory filters. Trigger a new Netlify build to export newly published or updated articles. Builds fall back to the bundled Insights if the CMS is unavailable.
+
+## Deploy to Netlify
+
+Use the build command and publish directory in `netlify.toml`. Enable form detection in the site's Forms settings before deploying. The static form named `enquiry` is registered from `public/netlify-forms.html`. Set up form submission notifications to route enquiries to the desired inbox. When building for local or private preview, leave `NEXT_PUBLIC_NETLIFY_FORMS` unset to disable submissions.
 
 ## Later: client dashboard
 

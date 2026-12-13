@@ -4,9 +4,7 @@ import { notFound } from "next/navigation";
 import { getInsights } from "@/lib/insights";
 import { InsightByline } from "@/components/InsightByline";
 import { InsightCard } from "@/components/InsightCard";
-import { PortableText } from "@portabletext/react";
-
-
+import { PortableText, type PortableTextComponents } from "@portabletext/react";
 
 export async function generateStaticParams() {
   return (await getInsights()).map(insight => ({ slug: insight.slug }));
@@ -20,6 +18,20 @@ export default async function InsightArticle({ params }: { params: Promise<{ slu
   const otherInsights = insights.filter(item => item.slug !== slug);
   const related = otherInsights.filter(item => item.topics.some(topic => insight.topics.includes(topic)));
   const suggestions = (related.length ? related : otherInsights).slice(0, 2);
+  const sections = insight.portableBody
+    ? insight.portableBody.flatMap(block => {
+        if (!block._key || block.style !== "h2") return [];
+        const title = block.children.map(child => "text" in child ? child.text : "").join("").trim();
+        return title ? [{ id: `section-${block._key}`, title }] : [];
+      })
+    : insight.body.flatMap((section, index) => section.heading
+        ? [{ id: `section-${index}`, title: section.heading }]
+        : []);
+  const portableComponents: PortableTextComponents = {
+    block: {
+      h2: ({ children, value }) => <h2 id={value._key ? `section-${value._key}` : undefined}>{children}</h2>
+    }
+  };
   return (
     <>
       <section className="article-hero">
@@ -36,11 +48,16 @@ export default async function InsightArticle({ params }: { params: Promise<{ slu
         </div>
       </section>
       <article className="article-body">
-        <div className="article-body-label">Perspective <span> / </span> {insight.readingTime}</div>
+        {sections.length >= 3 && (
+          <nav className="article-contents" aria-label="In this article">
+            <p>In this article</p>
+            <ul>{sections.map(section => <li key={section.id}><a href={`#${section.id}`}>{section.title}</a></li>)}</ul>
+          </nav>
+        )}
         <div className="article-prose">
-          {insight.portableBody ? <PortableText value={insight.portableBody} /> : insight.body.map((section, index) => (
+          {insight.portableBody ? <PortableText value={insight.portableBody} components={portableComponents} /> : insight.body.map((section, index) => (
             <section key={index}>
-              {section.heading && <h2>{section.heading}</h2>}
+              {section.heading && <h2 id={`section-${index}`}>{section.heading}</h2>}
               <p className={index === 0 ? "lead" : ""}>{section.text}</p>
             </section>
           ))}

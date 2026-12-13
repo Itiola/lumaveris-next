@@ -7,7 +7,7 @@ const insightFields = [
   '"topics": coalesce(topics[]->title, []),',
   '"image": coverImage.asset->url,',
   '"readingTime": coalesce(readingTime, "5 min read"),',
-  '"portableBody": body,',
+  '"portableBody": body[]{..., _type == "articleImage" => {"url": asset->url}},',
   '"body": []',
   '}'
 ].join(" ");

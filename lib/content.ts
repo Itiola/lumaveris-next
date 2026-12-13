@@ -1,3 +1,20 @@
+export type ArticleFigure = {
+  _type: "articleFigure";
+  _key: string;
+  title: string;
+  layout: "process" | "bars";
+  caption: string;
+  items: { _key: string; label: string; detail: string; value?: number }[];
+};
+
+export type ArticleImage = {
+  _type: "articleImage";
+  _key: string;
+  url?: string;
+  alt?: string;
+  caption?: string;
+};
+
 export type Insight = {
   slug: string;
   title: string;
@@ -8,7 +25,7 @@ export type Insight = {
   featured?: boolean;
   author?: string;
   publishedAt?: string;
-  portableBody?: import('@portabletext/react').PortableTextBlock[];
+  portableBody?: (import('@portabletext/react').PortableTextBlock | ArticleFigure | ArticleImage)[];
   body: { heading?: string; text: string }[];
 };
 

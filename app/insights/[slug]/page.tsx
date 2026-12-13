@@ -17,7 +17,7 @@ export default async function InsightArticle({ params }: { params: Promise<{ slu
   if (!insight) notFound();
   const otherInsights = insights.filter(item => item.slug !== slug);
   const related = otherInsights.filter(item => item.topics.some(topic => insight.topics.includes(topic)));
-  const suggestions = (related.length ? related : otherInsights).slice(0, 2);
+  const suggestions = [...related, ...otherInsights.filter(item => !related.includes(item))].slice(0, 2);
   const sections = insight.portableBody
     ? insight.portableBody.flatMap(block => {
         if (!block._key || block.style !== "h2") return [];
@@ -67,7 +67,7 @@ export default async function InsightArticle({ params }: { params: Promise<{ slu
           <Link className="text-link" href="/insights">Browse all insights</Link>
         </div>
       </article>
-      {suggestions.length > 0 && <section className="related-insights"><div className="container"><p className="insight-kicker">More perspectives</p><h2>Related insights</h2><div className="insights-grid">{suggestions.map(item => <InsightCard key={item.slug} insight={item} />)}</div></div></section>}
+      {suggestions.length > 0 && <section className="related-insights"><div className="container"><p className="insight-kicker">More perspectives</p><h2>Related insights</h2><div className="insights-grid">{suggestions.map(item => <InsightCard key={item.slug} insight={item} heading="h3" />)}</div></div></section>}
     </>
   );
 }

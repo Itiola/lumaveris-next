@@ -2,6 +2,7 @@ import Link from "next/link";
 import { InsightCard } from "@/components/InsightCard";
 import { ContactForm } from "@/components/ContactForm";
 import { getInsights } from "@/lib/insights";
+import { FeaturedInsight } from "@/components/FeaturedInsight";
 
 
 
@@ -34,8 +35,8 @@ const sectors = [
 
 export default async function HomePage() {
   const allInsights = await getInsights();
-  const featured = allInsights.filter(insight => insight.featured);
-  const insights = (featured.length ? featured : allInsights).slice(0, 3);
+  const featured = allInsights.find(insight => insight.featured) ?? allInsights[0];
+  const recent = allInsights.filter(insight => insight.slug !== featured?.slug).slice(0, 2);
 
   return (
     <div className="site-home">
@@ -107,10 +108,13 @@ export default async function HomePage() {
         </div>
       </section>
 
-      {insights.length > 0 && <section className="home-section" id="insights">
+      {featured && <section className="home-section" id="insights">
         <div className="container">
           <div className="home-section-heading"><h2>Insights</h2><Link className="home-text-link" href="/insights">View all insights</Link></div>
-          <div className="insights-grid">{insights.map(insight => <InsightCard key={insight.slug} insight={insight} />)}</div>
+          <div className="home-insights-editorial">
+            <FeaturedInsight insight={featured} />
+            {recent.length > 0 && <div className="home-insights-recent">{recent.map(insight => <InsightCard key={insight.slug} insight={insight} />)}</div>}
+          </div>
         </div>
       </section>}
 

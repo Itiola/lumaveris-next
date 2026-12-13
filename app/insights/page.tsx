@@ -1,4 +1,5 @@
 import { InsightsDirectory } from "@/components/InsightsDirectory";
+import { FeaturedInsight } from "@/components/FeaturedInsight";
 import { topics } from "@/lib/content";
 import { getInsights } from "@/lib/insights";
 
@@ -11,14 +12,13 @@ export default async function InsightsPage() {
   const availableTopics = Array.from(new Set(insights.flatMap(insight => insight.topics)));
   return (
     <>
-      <section className="page-hero insights-hero">
-        <div className="container insight-cover">
-          <div>
+      <section className="insights-intro">
+        <div className="container">
+          <div className="insights-intro-heading">
             <h1>Insights</h1>
             <p>Actionable perspectives on technology, strategy, and transformation — built to help leaders stay ahead.</p>
-            <a className="button" href="#insights">Explore Insights</a>
           </div>
-          <img className="insight-cover-image" src="/assets/images/insights-journal.webp" alt="" width={1200} height={800} fetchPriority="high" />
+          {insights[0] && <FeaturedInsight insight={insights[0]} />}
         </div>
       </section>
       <section id="insights" className="section">

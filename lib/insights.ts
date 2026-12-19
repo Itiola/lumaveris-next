@@ -28,13 +28,31 @@ function includeCloudGovernanceInsight(insights: Insight[]): Insight[] {
   );
 }
 
+// Owner-approved public topic labels for these published articles.
+// Other articles continue to use their Sanity or bundled topic labels.
+const approvedInsightTopics = new Map<string, string[]>([
+  ["your-cloud-bill-is-a-governance-problem", ["Cloud & Infrastructure", "Governance", "Cost Optimisation", "Strategy"]],
+  ["ai-transformation-starts-with-redesigning-how-work-gets-done", ["AI", "Transformation", "Strategy"]],
+  ["review-software-usage-before-you-renew-the-contract", ["Governance", "Cost Optimisation", "Strategy"]],
+  ["it-governance-ceo-guide", ["Governance", "Strategy"]],
+  ["data-in-strategic-consulting", ["Data & Analytics", "Strategy"]],
+  ["future-proof-your-business", ["Strategy"]],
+]);
+
+function prepareInsights(insights: Insight[]): Insight[] {
+  return includeCloudGovernanceInsight(insights).map(insight => {
+    const topics = approvedInsightTopics.get(insight.slug);
+    return topics ? { ...insight, topics } : insight;
+  });
+}
+
 export async function getInsights(): Promise<Insight[]> {
-  if (!sanityClient) return includeCloudGovernanceInsight(localInsights);
+  if (!sanityClient) return prepareInsights(localInsights);
   try {
     const results = await sanityClient.fetch<Partial<Insight>[]>(allInsightsQuery);
     const published = results.filter(usableInsight);
-    return includeCloudGovernanceInsight(published.length ? published : localInsights);
+    return prepareInsights(published.length ? published : localInsights);
   } catch {
-    return includeCloudGovernanceInsight(localInsights);
+    return prepareInsights(localInsights);
   }
 }

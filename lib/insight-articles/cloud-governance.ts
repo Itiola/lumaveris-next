@@ -4,10 +4,10 @@ export const cloudGovernanceInsight: Insight = {
   slug: "your-cloud-bill-is-a-governance-problem",
   title: "Your Cloud Bill Is a Governance Problem",
   excerpt: "A higher cloud bill is not necessarily waste. Give major costs an owner, measure what they deliver and decide who can act.",
-  topics: ["Technology", "Cloud & Infrastructure"],
+  topics: [],
   image: "/assets/images/articles/cloud-governance.jpg",
   readingTime: "5 min read",
-  author: "Babatunde Fortune Itiola, Founder, Lumaveris",
+  author: "Lumaveris",
   publishedAt: "2026-12-19T00:00:00.000Z",
   body: [],
   portableBody: [
